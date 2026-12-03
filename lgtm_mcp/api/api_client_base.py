@@ -61,6 +61,7 @@ class ApiClientBase:
             headers=headers,
             params=params,
             json=data,
+            timeout=30,
         )
 
         if response.status_code >= 400:

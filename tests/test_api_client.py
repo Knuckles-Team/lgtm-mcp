@@ -46,6 +46,7 @@ def test_new_endpoints_exist_and_route():
         headers={"Content-Type": "application/json"},
         params=None,
         json=None,
+        timeout=30,
     )
 
     # Test query_datasource (Grafana endpoint)
@@ -58,4 +59,5 @@ def test_new_endpoints_exist_and_route():
         json={
             "queries": [{"datasourceId": 1, "rawSql": "SELECT *", "format": "table"}]
         },
+        timeout=30,
     )
