@@ -13,9 +13,14 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, IngestError, KnowledgeIngest
 
-from lgtm_mcp.kg_ingest import ingest_alerts, ingest_dashboards, ingest_entities
+from lgtm_mcp.kg_ingest import (
+    CONTRACT,
+    ingest_alerts,
+    ingest_dashboards,
+    ingest_entities,
+)
 
 _CONNECTOR = "lgtm-mcp"
 
@@ -23,6 +28,9 @@ _CONNECTOR = "lgtm-mcp"
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
@@ -51,7 +59,7 @@ def _records_by_id(request: Any) -> dict[str, Any]:
 
 
 def _mapping_reference(node_type: str) -> str:
-    return f"connector:{_CONNECTOR}#mappings/{node_type}"
+    return f"contract:{_CONNECTOR}#{node_type}"
 
 
 def _relation_reference(source_node_type: str, relationship: str) -> str:
