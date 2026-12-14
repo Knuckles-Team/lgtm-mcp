@@ -22,7 +22,7 @@ from scion_sdk.manifest.sources import IngestSourceSpec
 
 
 class _Session:
-    def __init__(self, records: list[dict[str, Any]]) -> None:
+    def __init__(self, records: Any) -> None:
         self._records = records
 
     async def call_tool(self, name: str, arguments: Any) -> Any:
@@ -86,13 +86,21 @@ class Run:
         )
 
 
+def _wrapped(spec: IngestSourceSpec, records: list[dict[str, Any]]) -> Any:
+    """``records`` nested under the source's declared ``records_path``."""
+    result: Any = records
+    for part in reversed([p for p in spec.records_path.split(".") if p]):
+        result = {part: result}
+    return result
+
+
 def run_source(spec: IngestSourceSpec, records: list[dict[str, Any]]) -> Run:
     """Sync ``spec`` once over ``records`` and return what it emitted."""
     ingest = _Ingest()
     runner = SourceSyncRunner(
         connector="test-connector",
         server="test-server",
-        session=_Session(records),
+        session=_Session(_wrapped(spec, records)),
         ingest=ingest,
         checkpoints=_Checkpoints(),
         contract=ContractSource(digest="test-digest"),
