@@ -38,6 +38,31 @@ The `lgtm-mcp` server serves its packaged skills, prompts and ontology to any cl
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Planned test: `tests/test_default_content_surfaces.py::test_default_content_lists_skill_and_ontology_resources_and_prompts`. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R001`.
 
+## Cross-connector use cases
+
+The LGTM alert records join with the classes other fleet connectors serve through the shared repository key node of the secret-repo-reference link contract. Each competency question joins this connector's classes with the classes served by at least two other fleet connectors.
+
+### CQ-1 Which firing alerts concern a repository whose pull requests github-agent serves and whose credentials openbao-mcp holds?
+
+- Join keys: the repository key `repository:{host}/{owner}/{name}` minted by the contract's normalizer from each connector's own repository field
+- OWL: Alert securesRepository core:securesRepository, a sub-property over the shared key node; github-agent Repository carries the key as anchor, openbao-mcp SecretMount as reference
+- SHACL: every Alert edge targets exactly one key node whose key matches the repository pattern; no key carries a credential
+- UQL: SELECT ?a ?r WHERE { ?a a core:Alert ; core:securesRepository ?r . ?r core:hasLinkKey ?k }
+
+### CQ-2 Which repositories have both a firing alert here and a stored credential item in vaultwarden-mcp, and which github-agent check runs ran against them?
+
+- Join keys: the repository key shared by Alert, VaultwardenCardItem and the github-agent repository records
+- OWL: Alert securesRepository and VaultwardenCardItem securesRepository reach the same key node; github-agent CheckRun is an anchor of that key
+- SHACL: an Alert holds at most one securesRepository edge per distinct repository URL it records
+- UQL: SELECT ?r ?a ?i WHERE { ?a core:securesRepository ?r . ?i core:securesRepository ?r }
+
+### CQ-3 Which alert severities cluster on repositories whose secrets are held in both openbao-mcp and vaultwarden-mcp?
+
+- Join keys: the repository key, joined to the alert severity label
+- OWL: Alert severity over the securesRepository key; SecretMount and VaultwardenCardItem reference the same key
+- SHACL: severity is one string drawn from the alert labels; the key node carries the contract and the key only
+- UQL: SELECT ?r ?s WHERE { ?a core:securesRepository ?r ; core:severity ?s }
+
 ## Assumptions
 
 - The external system is reachable with operator-supplied credentials.

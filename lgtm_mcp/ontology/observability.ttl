@@ -87,3 +87,12 @@ Slack, PagerDuty, webhook) that fired :Alert instances are routed to
     rdfs:comment "Links an :Alert to the :Silence currently muting it." ;
     rdfs:domain core:Alert ;
     rdfs:range :Silence .
+
+:securesRepository a owl:ObjectProperty ;
+    rdfs:label "secures repository" ;
+    rdfs:comment """Links an :Alert to the shared repository key node named by the
+repository URL its annotations record (link contract secret-repo-reference, role
+reference). The key is the repository host, owner and name; it never carries a
+credential or a secret value.""" ;
+    rdfs:subPropertyOf core:securesRepository ;
+    rdfs:domain core:Alert .

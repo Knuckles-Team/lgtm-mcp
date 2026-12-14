@@ -5,7 +5,7 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is producer first.
 
 - [x] T001 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R001 Default content.
-- [x] T002 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R002 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T002 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R002 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [ ] T003 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.1 Regenerate the client and the served surface from the pinned LGTM stack OpenAPI descriptions so the `access_control` group's 24 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_access_control_is_served` (planned).
 - [ ] T004 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.2 Regenerate the client and the served surface from the pinned LGTM stack OpenAPI descriptions so the `admin` group's 2 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_admin_is_served` (planned).
 - [ ] T005 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.3 Regenerate the client and the served surface from the pinned LGTM stack OpenAPI descriptions so the `admin_ldap` group's 5 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_admin_ldap_is_served` (planned).
@@ -42,3 +42,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T036 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.34 Regenerate the client and the served surface from the pinned LGTM stack OpenAPI descriptions so the `teams` group's 12 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_teams_is_served` (planned).
 - [ ] T037 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.35 Regenerate the client and the served surface from the pinned LGTM stack OpenAPI descriptions so the `user` group's 1 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_user_is_served` (planned).
 - [ ] T038 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.36 Regenerate the client and the served surface from the pinned LGTM stack OpenAPI descriptions so the `users` group's 7 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_users_is_served` (planned).
+- [ ] T039 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R004 Declare the alert source edge to the repository key node, the ontology property, and bind the tests.

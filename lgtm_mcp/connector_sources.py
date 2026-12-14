@@ -10,6 +10,28 @@ from scion_sdk.ingest.live_declaration import source_meta
 
 SOURCES = (
     source_meta(
+        tool="lgtm_get_alerts",
+        source_id="lgtm-alerts",
+        record_type="Alert",
+        id_field="fingerprint",
+        cursor_field="",
+        pagination="none",
+        preset={
+            "doc_type": "alert",
+            "params_style": "args",
+        },
+        records_path="",
+        server="lgtm-mcp",
+        edges=[
+            {
+                "relationship": "securesRepository",
+                "target_field": "annotations.repository_url",
+                "contract": "secret-repo-reference",
+                "role": "reference",
+            },
+        ],
+    ),
+    source_meta(
         tool="lgtm_get_dashboards",
         source_id="lgtm-dashboards",
         record_type="Dashboard",
