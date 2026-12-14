@@ -5,7 +5,7 @@ from __future__ import annotations
 import secrets
 
 import pytest
-from link_harness import run_source
+from link_harness import run_source, served_sources
 from scion_sdk.ingest.live_declaration import load_declaration
 from scion_sdk.links import get_contract, key_node_id, normalize_key
 
@@ -95,3 +95,12 @@ def test_no_secret_material_reaches_a_record_or_a_refusal_sample() -> None:
         "linkkey:secret-repo-reference:repository:github.com/acme/widgets"
     ]
     assert SECRET not in run.text()
+
+
+def test_the_served_resource_carries_the_edge() -> None:
+    served = served_sources("lgtm_mcp")["lgtm-alerts"]
+    assert [(e.contract, e.role, e.target_field) for e in served.edges] == [
+        (CONTRACT, "reference", "annotations.repository_url")
+    ]
+    run = run_source(served, [_alert("a1", "https://github.com/acme/widgets")])
+    assert len(run.edges("securesRepository")) == 1

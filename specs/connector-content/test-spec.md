@@ -8,7 +8,7 @@ Governing spec: [spec.md](spec.md).
 
 ## Row test entries
 
-- `CONN-LGTM-MCP-CONNECTOR-CONTENT-R002`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.0,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-LGTM-MCP-CONNECTOR-CONTENT-R002`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.1,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
 - `CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.1`: `tests/test_surface_contracts.py::test_tag_group_access_control_is_served` (planned; the regenerating change adds the test): every operation of the group in the pinned universe is served by exactly one typed tool with its contract, link and location, and a second generation pass is byte-identical to the committed surface.
 - `CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.2`: `tests/test_surface_contracts.py::test_tag_group_admin_is_served` (planned; the regenerating change adds the test): every operation of the group in the pinned universe is served by exactly one typed tool with its contract, link and location, and a second generation pass is byte-identical to the committed surface.
 - `CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.3`: `tests/test_surface_contracts.py::test_tag_group_admin_ldap_is_served` (planned; the regenerating change adds the test): every operation of the group in the pinned universe is served by exactly one typed tool with its contract, link and location, and a second generation pass is byte-identical to the committed surface.
