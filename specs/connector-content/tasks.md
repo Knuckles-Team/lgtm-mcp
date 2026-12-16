@@ -44,3 +44,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T038 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R003.36 Regenerate the client and the served surface from the pinned LGTM stack OpenAPI descriptions so the `users` group's 7 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_users_is_served` (planned).
 - [ ] T039 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R004 Declare the alert source edge to the repository key node, the ontology property, and bind the tests.
 - [ ] T040 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R005 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T041 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R006 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T042 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R007 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
