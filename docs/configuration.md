@@ -6,6 +6,26 @@ repository README and the installed command's `--help` output. Runtime values
 must be injected by the launcher; they do not belong in source, packaged skill
 content, traces, or generated reports.
 
+## Endpoints and authentication
+
+`lgtm-mcp` talks to two services, Prometheus Alertmanager and Grafana, and reads
+their addresses and credentials from the environment (see `.env.example` for a
+template to copy to `.env`):
+
+| Setting | Meaning |
+|---|---|
+| `ALERTMANAGER_URL` | Alertmanager API address. Falls back to `LGTM_MCP_BASE_URL`, then to `http://localhost`. |
+| `GRAFANA_URL` | Grafana API address. Falls back to `LGTM_MCP_BASE_URL`, then to `http://localhost`. |
+| `LGTM_MCP_BASE_URL` | One address used for both services when the specific URL is unset. |
+| `LGTM_TOKEN` | Grafana API key or service-account token, sent as `Authorization: Bearer <token>`. |
+| `LGTM_MCP_USERNAME` / `LGTM_MCP_PASSWORD` | HTTP basic authentication, used only when `LGTM_TOKEN` is not set. |
+
+Only the services you point at are reachable: alerts and silences need
+`ALERTMANAGER_URL` (or the base URL), dashboards and data-source queries need
+`GRAFANA_URL` (or the base URL). The token or basic credentials apply to both
+services. TLS verification stays on; use `TLS_PROFILE`, `TLS_PROFILE_REF` or
+`TLS_PROFILES_REF` to select a private-CA transport profile (see below).
+
 ## Capability configuration
 
 The current capability surface is defined by three versioned artifacts:

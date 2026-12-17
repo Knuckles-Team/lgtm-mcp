@@ -109,8 +109,8 @@ curl -s http://localhost:8000/health        # {"status":"OK"}
 
 | Var | Default | Meaning |
 |---|---|---|
-| `ALERTMANAGER_URL` | `http://localhost:9093` | Prometheus Alertmanager API URL |
-| `GRAFANA_URL` | `http://localhost:3000` | Grafana API endpoint |
+| `ALERTMANAGER_URL` | `http://localhost` (or `LGTM_MCP_BASE_URL`) | Prometheus Alertmanager API URL |
+| `GRAFANA_URL` | `http://localhost` (or `LGTM_MCP_BASE_URL`) | Grafana API endpoint |
 | `LGTM_TOKEN` | _(none)_ | Grafana admin API key or service token |
 
 Plus `HOST` / `PORT` / `TRANSPORT` for HTTP transports. The full set is documented in
