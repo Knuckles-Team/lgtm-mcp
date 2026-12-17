@@ -454,6 +454,8 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "lgtm_create_alerts": "destructive",
+    "lgtm_create_silence": "destructive",
     "lgtm_ingest_alerts": "write",
     "lgtm_ingest_dashboards": "write",
 }
