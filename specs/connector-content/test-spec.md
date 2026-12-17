@@ -5,6 +5,9 @@ Governing spec: [spec.md](spec.md).
 | Test ID | Requirement | Proving test | Expected observation |
 |---|---|---|---|
 | T-001 | `CONN-LGTM-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py`, `tests/test_ontology_one_schema.py` | The listings include the packaged skills, ontology and prompts. |
+| T-002 | `CONN-LGTM-MCP-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `lgtm-mcp-dashboard-author` has exactly one row and the row names only tools the prompt holds. |
+| T-003 | `CONN-LGTM-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `lgtm-mcp-on-call-responder` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-LGTM-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `lgtm-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 

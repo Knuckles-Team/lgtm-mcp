@@ -54,6 +54,9 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Production caller chain
 
 1. `CONN-LGTM-MCP-CONNECTOR-CONTENT-R001`: The `lgtm-mcp` console script runs `scion_sdk.cli:serve`, which loads the `scion_sdk.connector` entry point `lgtm-mcp = lgtm_mcp:connector` and builds the server from `lgtm_mcp/__init__.py::connector` (tools=`lgtm_mcp.mcp_server`, with `lgtm_mcp_grafana` and `lgtm_mcp_alertmanager`).
+2. `CONN-LGTM-MCP-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `lgtm_mcp/prompts/lgtm-mcp-dashboard-author.json` served by the SDK from the package.
+3. `CONN-LGTM-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `lgtm_mcp/prompts/lgtm-mcp-on-call-responder.json` served by the SDK from the package.
+4. `CONN-LGTM-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `lgtm_mcp/prompts/lgtm-mcp-operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

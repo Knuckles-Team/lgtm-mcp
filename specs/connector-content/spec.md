@@ -33,10 +33,16 @@ The `lgtm-mcp` server serves its packaged skills, prompts and ontology to any cl
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R001`.
+- **FR-002**: Dashboard author agent: keep dashboards accurate and answerable from their data sources. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R006`.
+- **FR-003**: On-call responder agent: triage firing alerts and silence noise safely while the cause is fixed. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-004**: LGTM operator agent. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Planned test: `tests/test_default_content_surfaces.py::test_default_content_lists_skill_and_ontology_resources_and_prompts`. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R001`.
+- **SC-002**: The prompt `lgtm-mcp-dashboard-author` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R006`.
+- **SC-003**: The prompt `lgtm-mcp-on-call-responder` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-004**: The prompt `lgtm-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Cross-connector use cases
 
@@ -73,3 +79,6 @@ The LGTM alert records join with the classes other fleet connectors serve throug
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-LGTM-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
+| FR-002 | `CONN-LGTM-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-LGTM-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-LGTM-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
