@@ -79,7 +79,7 @@ Auto-generated — do not edit between the markers below.
 | `lgtm_ingest_alerts` | intent | Natively ingest Alertmanager alerts into medulla as typed :Alert nodes. |
 | `lgtm_ingest_dashboards` | intent | Natively ingest Grafana dashboards into medulla as typed :Dashboard nodes. |
 
-_4 intent tool(s) · 0 operation(s). Call an operation as `act(action='<operation>', params={...})` (`ask` for reads); `find(action='describe', params={'action': '<operation>'})` returns its arguments. An operation is enabled unless its `<DOMAIN>TOOL` toggle is set false. Auto-generated — do not edit._
+_4 intent tool(s) · 0 operation(s). Call an operation as `act(op='<operation>', params={...})` (`ask` for reads); `find(op='<operation>')` returns its arguments. An operation is enabled unless its `<DOMAIN>TOOL` toggle is set false. Auto-generated — do not edit._
 <!-- MCP-TOOLS-TABLE:END -->
 
 See [docs/overview.md](docs/overview.md) or [docs/concepts.md](docs/concepts.md) for deeper operational examples.
