@@ -48,3 +48,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T042 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R007 On-call responder agent: triage firing alerts and silence noise safely while the cause is fixed.
 - [ ] T043 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R008 LGTM operator agent.
 - [ ] T044 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R009 The connector declares what it provides to the core.
+- [ ] T045 [US1] CONN-LGTM-MCP-CONNECTOR-CONTENT-R010 Every hand-written tool states its effect: read, write or destructive.
