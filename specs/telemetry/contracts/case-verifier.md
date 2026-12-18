@@ -1,6 +1,6 @@
 # Seam: the case verifier port for silences
 
-Provider: scion-sdk SCION-CONNECTOR-CONTROL-R950
+Provider: scion-sdk SCION-CONNECTOR-CONTROL-R951
 Consumer: lgtm-mcp CONN-LGTM-MCP-TELEMETRY-R008
 Consumer: lgtm-mcp CONN-LGTM-MCP-TELEMETRY-R016
 
@@ -16,7 +16,7 @@ The port call is `verify_case(case_id, fingerprint, principal)`. The answer is `
 
 ## Authoritative types
 
-The case record and its machine: the arbora native-monitoring spec and the medulla rows it cites. The port type: the scion-sdk spec, open item.
+The case record and its machine: the arbora native-monitoring spec and the medulla rows it cites. The port type: `SCION-CONNECTOR-CONTROL-R951`.
 
 ## Test vectors
 
