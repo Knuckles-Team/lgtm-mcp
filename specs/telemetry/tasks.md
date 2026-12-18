@@ -16,3 +16,9 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T010 [US1] CONN-LGTM-MCP-TELEMETRY-R010 Tools are condensed per resource, each with a declared effect class.
 - [ ] T011 [US1] CONN-LGTM-MCP-TELEMETRY-R011 Health reports how many tools the connector serves.
 - [ ] T012 [US1] CONN-LGTM-MCP-TELEMETRY-R012 The connector gives arbora the alert evidence bundle in one call.
+- [ ] T013 [US2] CONN-LGTM-MCP-TELEMETRY-R013 Grafana annotations mark the phases of a heal.
+- [ ] T014 [US2] CONN-LGTM-MCP-TELEMETRY-R014 Acknowledge is a short silence bound to the case, with an annotation.
+- [ ] T015 [US2] CONN-LGTM-MCP-TELEMETRY-R015 Only the case that made a silence may expire it.
+- [ ] T016 [US1] CONN-LGTM-MCP-TELEMETRY-R016 Alert intake is arbora's receiver; the connector renders the receiver change and reads the heartbeat.
+- [ ] T017 [US1] CONN-LGTM-MCP-TELEMETRY-R017 Alert history and firing-since are a named metrics method.
+- [ ] T018 [US1] CONN-LGTM-MCP-TELEMETRY-R018 A heal is verified by a named query over a window.

@@ -55,12 +55,14 @@ A Loki rule is written with an approval proof; a metrics store rule is a change-
 - **FR-003**: Rule and receiver reads. Rows: `CONN-LGTM-MCP-TELEMETRY-R005`, `CONN-LGTM-MCP-TELEMETRY-R007`.
 - **FR-004**: Governed writes and the silence guard. Rows: `CONN-LGTM-MCP-TELEMETRY-R006`, `CONN-LGTM-MCP-TELEMETRY-R008`.
 - **FR-005**: Idempotent ingest, condensed surface, health and evidence. Rows: `CONN-LGTM-MCP-TELEMETRY-R009`, `CONN-LGTM-MCP-TELEMETRY-R010`, `CONN-LGTM-MCP-TELEMETRY-R011`, `CONN-LGTM-MCP-TELEMETRY-R012`.
+- **FR-006**: Case marks, acknowledge, owned rollback, intake support, alert history and heal verification. Rows: `CONN-LGTM-MCP-TELEMETRY-R013`, `CONN-LGTM-MCP-TELEMETRY-R014`, `CONN-LGTM-MCP-TELEMETRY-R015`, `CONN-LGTM-MCP-TELEMETRY-R016`, `CONN-LGTM-MCP-TELEMETRY-R017`, `CONN-LGTM-MCP-TELEMETRY-R018`.
 
 ## Success Criteria
 
 - **SC-001**: A range query over 24 h, a log limit over 5000 lines and a silence over 4 h are each refused before any backend call. Rows: `CONN-LGTM-MCP-TELEMETRY-R002`, `CONN-LGTM-MCP-TELEMETRY-R003`, `CONN-LGTM-MCP-TELEMETRY-R008`.
 - **SC-002**: A replayed alert batch writes zero new nodes. Rows: `CONN-LGTM-MCP-TELEMETRY-R009`.
 - **SC-003**: A connector that serves no tools reports `not_served`. Rows: `CONN-LGTM-MCP-TELEMETRY-R011`.
+- **SC-004**: A silence of another case is never expired and a no-data verify never passes. Rows: `CONN-LGTM-MCP-TELEMETRY-R015`, `CONN-LGTM-MCP-TELEMETRY-R018`.
 
 ## Cross-connector use cases
 
@@ -101,3 +103,4 @@ The alert evidence of this connector joins with the classes other fleet connecto
 | FR-003 | `CONN-LGTM-MCP-TELEMETRY-R005`, `CONN-LGTM-MCP-TELEMETRY-R007` | [plan.md](plan.md) | T-005, T-007 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LGTM-MCP-TELEMETRY-R006`, `CONN-LGTM-MCP-TELEMETRY-R008` | [plan.md](plan.md) | T-006, T-008 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-LGTM-MCP-TELEMETRY-R009`, `CONN-LGTM-MCP-TELEMETRY-R010`, `CONN-LGTM-MCP-TELEMETRY-R011`, `CONN-LGTM-MCP-TELEMETRY-R012` | [plan.md](plan.md) | T-009, T-010, T-011, T-012 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-LGTM-MCP-TELEMETRY-R013`, `CONN-LGTM-MCP-TELEMETRY-R014`, `CONN-LGTM-MCP-TELEMETRY-R015`, `CONN-LGTM-MCP-TELEMETRY-R016`, `CONN-LGTM-MCP-TELEMETRY-R017`, `CONN-LGTM-MCP-TELEMETRY-R018` | [plan.md](plan.md) | T-013, T-014, T-015, T-016, T-017, T-018 | [test-spec.md](test-spec.md) |
