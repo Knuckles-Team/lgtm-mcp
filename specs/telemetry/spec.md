@@ -2,11 +2,11 @@
 
 Part: conn.infra.lgtm-mcp — lgtm-mcp
 
-Owner: lgtm-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R944`. Consumer seam: the arbora native-monitoring spec (see [contracts/arbora-triage-reads.md](contracts/arbora-triage-reads.md)).
+Owner: lgtm-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R944`, `SCION-CONNECTOR-CONTROL-R025.7.1`. Consumer seam: the arbora native-monitoring spec (see [contracts/arbora-triage-reads.md](contracts/arbora-triage-reads.md)).
 
 ## Purpose and user stories
 
-The `lgtm-mcp` server lets an agent investigate an alert: read the metrics, logs and traces around it, read the rules and the receiver status, silence a case safely and write only the rules that are not file configuration.
+The `lgtm-mcp` server lets an agent investigate an alert: read the metrics, logs and traces around it, read the rules and the receiver status, silence one case's alert safely, and obtain a rule change as a change-set for review.
 
 ## Why a new spec
 
@@ -14,7 +14,7 @@ The specs of this repository were read. `CONN-LGTM-MCP-CONNECTOR-CONTENT` owns p
 
 ## Scope and interfaces
 
-In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK approval port and the engine, which own the shared capabilities; the alert rules themselves, which live in the services repository; the triage state machine, which arbora and medulla own.
+In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK approval port and the engine, which own the shared capabilities; the alert rules themselves, which live in the rules repository; the triage state machine, which arbora and medulla own.
 
 ## User Scenarios & Testing
 
@@ -28,19 +28,19 @@ The triage agent reads the alert, the rule that fired, the metric window and the
 
 ### User Story 2 - A silence is safe by construction (Priority: P1)
 
-A silence names its case, lasts at most 4 h and cannot match every alert.
+A silence belongs to a verified open case, hides exactly one non-protected alert and lasts at most 1 h in total per alert.
 
 **Acceptance Scenarios**:
 
-1. **Given** a silence with no case id, **When** it is created, **Then** it is refused with `SILENCE_CASE_REQUIRED`. Planned test: `tests/test_silence_guard.py::test_broad_long_or_anonymous_silences_are_refused`.
+1. **Given** a silence with no case id, **When** it is created, **Then** it is refused with `SILENCE_CASE_REQUIRED`. Planned test: `tests/test_silence_guard.py::test_broad_protected_unverified_or_over_bound_silences_are_refused`.
 
-### User Story 3 - Rule writes follow the rule's real home (Priority: P2)
+### User Story 3 - Rule changes follow the rule's real home (Priority: P2)
 
-A Loki rule is written with an approval proof; a metrics store rule is a change-set to the rules repository.
+Every rule, metrics store or Loki, is file configuration; the connector renders the change-set and writes no rule.
 
 **Acceptance Scenarios**:
 
-1. **Given** a write to a metrics store rule, **When** it is requested, **Then** it is refused with `RULES_ARE_FILE_CONFIG`. Planned test: `tests/test_lgtm_rules_write.py::test_write_without_proof_is_refused_and_file_rules_are_never_written`.
+1. **Given** a write to a rule, **When** it is requested, **Then** it is refused with `RULES_ARE_FILE_CONFIG`. Planned test: `tests/test_lgtm_rules_write.py::test_no_write_method_exists_and_a_proposal_renders_the_rule_file`.
 
 ### Edge Cases
 
@@ -53,16 +53,16 @@ A Loki rule is written with an approval proof; a metrics store rule is a change-
 - **FR-001**: Backend clients. Rows: `CONN-LGTM-MCP-TELEMETRY-R001`.
 - **FR-002**: Bounded reads of metrics, logs and traces. Rows: `CONN-LGTM-MCP-TELEMETRY-R002`, `CONN-LGTM-MCP-TELEMETRY-R003`, `CONN-LGTM-MCP-TELEMETRY-R004`.
 - **FR-003**: Rule and receiver reads. Rows: `CONN-LGTM-MCP-TELEMETRY-R005`, `CONN-LGTM-MCP-TELEMETRY-R007`.
-- **FR-004**: Governed writes and the silence guard. Rows: `CONN-LGTM-MCP-TELEMETRY-R006`, `CONN-LGTM-MCP-TELEMETRY-R008`.
+- **FR-004**: Rule change-sets and the silence guard. Rows: `CONN-LGTM-MCP-TELEMETRY-R006`, `CONN-LGTM-MCP-TELEMETRY-R008`.
 - **FR-005**: Idempotent ingest, condensed surface, health and evidence. Rows: `CONN-LGTM-MCP-TELEMETRY-R009`, `CONN-LGTM-MCP-TELEMETRY-R010`, `CONN-LGTM-MCP-TELEMETRY-R011`, `CONN-LGTM-MCP-TELEMETRY-R012`.
 - **FR-006**: Case marks, acknowledge, owned rollback, intake support, alert history and heal verification. Rows: `CONN-LGTM-MCP-TELEMETRY-R013`, `CONN-LGTM-MCP-TELEMETRY-R014`, `CONN-LGTM-MCP-TELEMETRY-R015`, `CONN-LGTM-MCP-TELEMETRY-R016`, `CONN-LGTM-MCP-TELEMETRY-R017`, `CONN-LGTM-MCP-TELEMETRY-R018`.
 
 ## Success Criteria
 
-- **SC-001**: A range query over 24 h, a log limit over 5000 lines and a silence over 4 h are each refused before any backend call. Rows: `CONN-LGTM-MCP-TELEMETRY-R002`, `CONN-LGTM-MCP-TELEMETRY-R003`, `CONN-LGTM-MCP-TELEMETRY-R008`.
+- **SC-001**: A range query over 24 h, a log limit over 5000 lines and a silence past the 1 h bound are each refused before any backend call. Rows: `CONN-LGTM-MCP-TELEMETRY-R002`, `CONN-LGTM-MCP-TELEMETRY-R003`, `CONN-LGTM-MCP-TELEMETRY-R008`.
 - **SC-002**: A replayed alert batch writes zero new nodes. Rows: `CONN-LGTM-MCP-TELEMETRY-R009`.
 - **SC-003**: A connector that serves no tools reports `not_served`. Rows: `CONN-LGTM-MCP-TELEMETRY-R011`.
-- **SC-004**: A silence of another case is never expired and a no-data verify never passes. Rows: `CONN-LGTM-MCP-TELEMETRY-R015`, `CONN-LGTM-MCP-TELEMETRY-R018`.
+- **SC-004**: A silence of another case is never expired and a no-data or silenced verify never passes. Rows: `CONN-LGTM-MCP-TELEMETRY-R015`, `CONN-LGTM-MCP-TELEMETRY-R018`.
 
 ## Cross-connector use cases
 

@@ -9,13 +9,14 @@
 - Contract: `contracts/arbora-triage-reads.md:1` and `contracts/approval-proof.md:1`.
 - Existing row: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R003` (generated surface census, Grafana and Alertmanager only).
 - Cross-repo row: `SCION-CONNECTOR-CONTROL-R944` (approval proof port).
-- Live evidence, 2026-12-18 (`lgtm_mcp/mcp_server.py:22`): the arbora fleet reported lgtm-mcp with 0 served tools; the alert bridge calls tools that the door no longer serves.
+- Live evidence, 2026-12-18 (`lgtm_mcp/mcp_server.py:22`): the arbora fleet reported lgtm-mcp with 0 served tools; the retired alert relay calls tools that the door no longer serves.
 
 ## Assumptions
 
 - A-1: The metrics store, Loki and Tempo are reachable from the connector pod. Status: resolved-by-fact `lgtm_mcp/auth.py:1`, which builds the clients from URL settings. Decision: configure three base URLs.
 - A-2: A rule change for the metrics store cannot use an API. Status: resolved-by-fact `lgtm_mcp/api/api_client_alertmanager.py:7`, which exposes status reads and no rule or receiver write. Decision: refuse with `RULES_ARE_FILE_CONFIG`.
-- A-3: A silence longer than 4 h is a sign of a missing fix. Status: decided D-1. Decision: cap at 4 h; a longer mute is a rule change.
+- A-3: A silence longer than 1 h in total is a sign of a missing fix. Status: decided D-1. Decision: cap at 1 h per alert fingerprint over 24 h; a longer mute is a rule change and needs an approval proof.
+- A-4: Loki rules are file configuration like the metrics store rules. Status: decided D-2. Decision: the connector writes no rule and renders a change-set, so the deployed set always equals the rules repository.
 
 ## Gap sweep
 
@@ -38,12 +39,15 @@
 
 ## Alternatives
 
-- Keep `lgtm_query_datasource` as the only query path. Rejected: it has no bounds and no typed result, so an agent can read an unbounded range.
+- Keep `lgtm_query_datasource` as the only query path. Rejected: it has no bounds and no typed result, so an agent can read an unbounded range; the tool is retired (hard cutover).
+- Write Loki rules through the ruler API with an approval proof. Rejected: the deployed set would differ from the rules repository, which the drift check treats as a finding.
 - One tool per backend operation. Rejected: the connector tool rule is one condensed tool per resource with a `method` parameter.
 - Write metrics store rules through an API. Rejected: the rules are file configuration and a change needs review in the rules repository.
 
 ## Review
 
 - Author: the lgtm-mcp spec lane
-- Reviewer: pending the spec-red-team skill run by a different agent
-- R-1: the reviewer has not yet read the rows. Closed by: CONN-LGTM-MCP-TELEMETRY-R010
+- Reviewer: pending
+- R-1: L-B1 the verify seam did not match its consumers. Closed by: CONN-LGTM-MCP-TELEMETRY-R018
+- R-2: L-B2 the silence guard could be bypassed and could hide the monitor. Closed by: CONN-LGTM-MCP-TELEMETRY-R008
+- R-3: L-B3 redaction was a dangling clause and an unbounded read stayed. Closed by: CONN-LGTM-MCP-TELEMETRY-R010

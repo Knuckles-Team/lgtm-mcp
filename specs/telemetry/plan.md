@@ -32,6 +32,7 @@ lgtm_mcp/api/api_client_loki.py  new
 lgtm_mcp/api/api_client_tempo.py  new
 lgtm_mcp/telemetry_bounds.py  new
 lgtm_mcp/silence_guard.py  new
+lgtm_mcp/rule_proposal.py  new
 lgtm_mcp/evidence.py  new
 lgtm_mcp/receiver_proposal.py  new
 lgtm_mcp/mcp_server.py  existing
@@ -72,7 +73,7 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 3. `CONN-LGTM-MCP-TELEMETRY-R003`: the lgtm-mcp console script (scion_sdk.cli:serve) -> lgtm_mcp:connector (Connector(api=Api, tools=lgtm_mcp.mcp_server)) -> scion_sdk.mcp tool surface; `lgtm_mcp/api/api_client_loki.py::query_range`, `labels`; the tool registers beside `lgtm_metrics`; the SDK redaction helper is used as is.
 4. `CONN-LGTM-MCP-TELEMETRY-R004`: the lgtm-mcp console script (scion_sdk.cli:serve) -> lgtm_mcp:connector (Connector(api=Api, tools=lgtm_mcp.mcp_server)) -> scion_sdk.mcp tool surface; `lgtm_mcp/api/api_client_tempo.py::get_trace`, `search`; the tool registers beside the others.
 5. `CONN-LGTM-MCP-TELEMETRY-R005`: the lgtm-mcp console script (scion_sdk.cli:serve) -> lgtm_mcp:connector (Connector(api=Api, tools=lgtm_mcp.mcp_server)) -> scion_sdk.mcp tool surface; `api_client_prometheus.py::rules` and `api_client_loki.py::list_rules`; the tool is one resource tool with a `method` parameter.
-6. `CONN-LGTM-MCP-TELEMETRY-R006`: the lgtm-mcp console script (scion_sdk.cli:serve) -> lgtm_mcp:connector (Connector(api=Api, tools=lgtm_mcp.mcp_server)) -> scion_sdk.mcp tool surface; `lgtm_mcp/connector_contracts.py` EFFECTS table lists the two methods as destructive; the SDK approval gate wraps the tool; `api_client_loki.py::put_rule`, `delete_rule` validate the group body before the call.
+6. `CONN-LGTM-MCP-TELEMETRY-R006`: the lgtm-mcp console script (scion_sdk.cli:serve) -> lgtm_mcp:connector (Connector(api=Api, tools=lgtm_mcp.mcp_server)) -> scion_sdk.mcp tool surface; `lgtm_mcp/rule_proposal.py::render_rule_change` returns the rule file text and calls no backend; every `lgtm_rules` method is read.
 7. `CONN-LGTM-MCP-TELEMETRY-R007`: the lgtm-mcp console script (scion_sdk.cli:serve) -> lgtm_mcp:connector (Connector(api=Api, tools=lgtm_mcp.mcp_server)) -> scion_sdk.mcp tool surface; `api_client_alertmanager.py::get_status`, `get_receivers` (existing, lines 7 to 18) gain the masking step; a write method name is refused with `SUBSCRIPTION_IS_FILE_CONFIG`.
 8. `CONN-LGTM-MCP-TELEMETRY-R008`: the lgtm-mcp console script (scion_sdk.cli:serve) -> lgtm_mcp:connector (Connector(api=Api, tools=lgtm_mcp.mcp_server)) -> scion_sdk.mcp tool surface; `lgtm_mcp/silence_guard.py::check_silence` called by the silence tools before `api_client_alertmanager.py::create_silence` (lines 31 to 48).
 9. `CONN-LGTM-MCP-TELEMETRY-R009`: the lgtm-mcp console script (scion_sdk.cli:serve) -> lgtm_mcp:connector (Connector(api=Api, tools=lgtm_mcp.mcp_server)) -> scion_sdk.mcp tool surface; `lgtm_mcp/kg_ingest.py::ingest_alerts` builds the id from fingerprint and `startsAt`; `lgtm_mcp/mcp_server.py::lgtm_ingest_alerts` returns the counts.
@@ -89,4 +90,5 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Cross-repo seams
 
 - `CONN-LGTM-MCP-TELEMETRY-R002`, `CONN-LGTM-MCP-TELEMETRY-R003`, `CONN-LGTM-MCP-TELEMETRY-R004`, `CONN-LGTM-MCP-TELEMETRY-R005`, `CONN-LGTM-MCP-TELEMETRY-R007`, `CONN-LGTM-MCP-TELEMETRY-R008`, `CONN-LGTM-MCP-TELEMETRY-R011`, `CONN-LGTM-MCP-TELEMETRY-R012`, `CONN-LGTM-MCP-TELEMETRY-R013` to `CONN-LGTM-MCP-TELEMETRY-R018`: [contracts/arbora-triage-reads.md](contracts/arbora-triage-reads.md). The consumer is the arbora native-monitoring spec, filed by another lane.
-- `CONN-LGTM-MCP-TELEMETRY-R006` and `SCION-CONNECTOR-CONTROL-R944`: [contracts/approval-proof.md](contracts/approval-proof.md).
+- `CONN-LGTM-MCP-TELEMETRY-R008` and `SCION-CONNECTOR-CONTROL-R944`: [contracts/approval-proof.md](contracts/approval-proof.md).
+- `CONN-LGTM-MCP-TELEMETRY-R008` and `CONN-LGTM-MCP-TELEMETRY-R015` with the arbora case lookup: [contracts/case-verifier.md](contracts/case-verifier.md).
