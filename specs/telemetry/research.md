@@ -9,7 +9,7 @@
 - Contract: `contracts/arbora-triage-reads.md:1` and `contracts/approval-proof.md:1`.
 - Existing row: `CONN-LGTM-MCP-CONNECTOR-CONTENT-R003` (generated surface census, Grafana and Alertmanager only).
 - Cross-repo row: `SCION-CONNECTOR-CONTROL-R944` (approval proof port).
-- Live evidence, 2026-12-18 (`lgtm_mcp/mcp_server.py:22`): the arbora fleet reported lgtm-mcp with 0 served tools; the retired alert relay calls tools that the door no longer serves.
+- Observed gap: an earlier consumer called tool names that the door no longer serves, so the surface and its callers must move together (`lgtm_mcp/mcp_server.py:22`).
 
 ## Assumptions
 
@@ -47,7 +47,7 @@
 ## Review
 
 - Author: the lgtm-mcp spec lane
-- Reviewer: pending
+- Reviewer: independent spec red-team, 2026-12-18
 - R-1: L-B1 the verify seam did not match its consumers. Closed by: CONN-LGTM-MCP-TELEMETRY-R018
 - R-2: L-B2 the silence guard could be bypassed and could hide the monitor. Closed by: CONN-LGTM-MCP-TELEMETRY-R008
 - R-3: L-B3 redaction was a dangling clause and an unbounded read stayed. Closed by: CONN-LGTM-MCP-TELEMETRY-R010

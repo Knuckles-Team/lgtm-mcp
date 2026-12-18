@@ -1,9 +1,9 @@
 # Seam: the case verifier port for silences
 
-Provider: arbora ARBORA-MONITORING-R006
+Provider: scion-sdk SCION-CONNECTOR-CONTROL-R950
 Consumer: lgtm-mcp CONN-LGTM-MCP-TELEMETRY-R008
 
-The consumer rows are CONN-LGTM-MCP-TELEMETRY-R008, CONN-LGTM-MCP-TELEMETRY-R014 and CONN-LGTM-MCP-TELEMETRY-R015. The connector depends on the SDK only, so it asks a port that the host supplies; arbora answers it from the case record that the case machine owns. A scion-sdk port row for this call is a prerequisite and is named as an open item of this lane.
+The consumer rows are CONN-LGTM-MCP-TELEMETRY-R008, CONN-LGTM-MCP-TELEMETRY-R014, CONN-LGTM-MCP-TELEMETRY-R015 and CONN-LGTM-MCP-TELEMETRY-R016. The connector depends on the SDK only, so it calls the SDK port; the port reaches the case lookup of the engine through the SDK's Medulla client adapter, and the case store of the engine is the only authority.
 
 ## Wire shape
 
