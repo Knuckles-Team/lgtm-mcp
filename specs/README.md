@@ -13,3 +13,4 @@ Read the existing specs first. Extend the spec that owns the behavior. Create a 
 ## Local specifications
 
 - [`CONN-LGTM-MCP-CONNECTOR-CONTENT`](connector-content/spec.md) — The connector serves its packaged content.
+- [`CONN-LGTM-MCP-TELEMETRY`](telemetry/spec.md) — Metric, log and trace reads, rule management and alert subscription.
