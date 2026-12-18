@@ -2,6 +2,7 @@
 
 Provider: scion-sdk SCION-CONNECTOR-CONTROL-R950
 Consumer: lgtm-mcp CONN-LGTM-MCP-TELEMETRY-R008
+Consumer: lgtm-mcp CONN-LGTM-MCP-TELEMETRY-R016
 
 The consumer rows are CONN-LGTM-MCP-TELEMETRY-R008, CONN-LGTM-MCP-TELEMETRY-R014, CONN-LGTM-MCP-TELEMETRY-R015 and CONN-LGTM-MCP-TELEMETRY-R016. The connector depends on the SDK only, so it calls the SDK port; the port reaches the case lookup of the engine through the SDK's Medulla client adapter, and the case store of the engine is the only authority.
 
